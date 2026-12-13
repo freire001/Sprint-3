@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Nutrifoto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Nutrifoto</h1>
+    <p>Fotografe a refeição e receba uma estimativa de peso, calorias e macronutrientes.</p>
+  </header>
+
+  <aside class="aviso" role="note">
+    <strong>Conteúdo gerado por IA.</strong> Os valores são estimativas feitas a partir de uma foto e podem
+    estar errados. Não substituem nutricionista ou médico, nem servem para tratar diabetes, alergias,
+    transtornos alimentares ou calcular dose de insulina.
+  </aside>
+
+  <main>
+    <section class="cartao" aria-labelledby="t-chave">
+      <h2 id="t-chave">Chave da API Gemini</h2>
+      <div class="linha">
+        <input type="password" id="chave" autocomplete="off" spellcheck="false" placeholder="Cole sua chave aqui" aria-label="Chave da API Gemini">
+        <button type="button" id="ver-chave" class="secundario">Mostrar</button>
+      </div>
+      <p class="dica">A chave fica só na memória desta aba e é enviada apenas ao Google.
+        Crie uma em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-foto">
+      <h2 id="t-foto">1. Foto da refeição</h2>
+      <div class="alerta">
+        <strong>Antes de enviar:</strong> fotografe apenas o prato. Evite rostos, documentos, receitas médicas,
+        telas e endereços. No plano gratuito, o Google pode usar o conteúdo enviado para melhorar produtos,
+        inclusive com revisão humana.
+      </div>
+      <label class="consentimento">
+        <input type="checkbox" id="consentimento">
+        Confirmo que a foto e o áudio não contêm dados pessoais ou sensíveis e autorizo o envio ao Google.
+      </label>
+      <label class="arquivo">
+        Escolher foto (JPG, PNG ou WebP)
+        <input type="file" id="foto" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <img id="previa" alt="Prévia da foto escolhida" hidden>
+
+      <label for="observacao">Observação sobre o prato (opcional)</label>
+      <textarea id="observacao" rows="2" maxlength="300" placeholder="Ex.: o suco é sem açúcar; o prato tem 26 cm"></textarea>
+      <p id="alerta-sensivel" class="alerta" hidden></p>
+      <div class="linha">
+        <button type="button" id="gravar" class="secundario">🎙️ Ditar observação</button>
+        <span id="status-voz" class="dica" role="status"></span>
+      </div>
+
+      <button type="button" id="analisar" class="principal">Analisar refeição</button>
+      <p id="status-visao" class="status" role="status"></p>
+      <p id="erro-visao" class="erro" role="alert" hidden></p>
+    </section>
+
+    <section class="cartao" id="resultado" aria-labelledby="t-res" hidden>
+      <h2 id="t-res">2. Revise a estimativa</h2>
+      <p class="selo">Estimativa gerada por IA · confiança: <span id="confianca"></span></p>
+      <h3 id="nome-prato"></h3>
+      <p id="premissas" class="dica"></p>
+      <p class="dica">A IA não pesa a comida. Corrija o nome ou o peso de qualquer item: as calorias e os
+        macronutrientes são recalculados na hora.</p>
+      <div id="itens"></div>
+      <dl id="totais" class="totais"></dl>
+      <label class="consentimento">
+        <input type="checkbox" id="revisado">
+        Revisei os alimentos e os pesos (obrigatório para pedir a orientação).
+      </label>
+    </section>
+
+    <section class="cartao" id="orientacao" aria-labelledby="t-ori" hidden>
+      <h2 id="t-ori">3. Orientação e áudio</h2>
+      <button type="button" id="orientar" class="principal" disabled>Gerar orientação</button>
+      <p id="status-texto" class="status" role="status"></p>
+      <p id="erro-texto" class="erro" role="alert" hidden></p>
+      <div id="bloco-texto" hidden>
+        <p class="selo">Texto gerado por IA · não é prescrição</p>
+        <p id="texto-orientacao"></p>
+        <button type="button" id="ouvir" class="secundario">🔊 Ouvir resumo</button>
+        <span id="status-fala" class="dica" role="status"></span>
+        <p id="erro-fala" class="erro" role="alert" hidden></p>
+        <audio id="audio" controls hidden></audio>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-hist">
+      <h2 id="t-hist">Histórico da sessão</h2>
+      <p class="dica">Guardado neste navegador somente até a aba ser fechada.</p>
+      <ul id="historico"></ul>
+      <button type="button" id="limpar" class="secundario">Apagar histórico</button>
+    </section>
+  </main>
+
+  <footer>Trabalho Interdisciplinar · Engenharia de Computação · Protótipo acadêmico</footer>
+
+  <script src="js/nutricao.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

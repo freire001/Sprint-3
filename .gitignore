@@ -1,0 +1,5 @@
+# Chaves de API: nunca versionar
+chaves-teste.txt
+.env
+__pycache__/
+capturas-teste/

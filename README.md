@@ -2,7 +2,7 @@
 
 MVP web que estima, a partir da foto de uma refeição, o nome dos alimentos, o peso, as calorias e os macronutrientes, gera uma orientação educativa e lê o resumo em voz alta.
 
-**Autor(es):** [Seu nome] · [Nome da dupla, se houver]
+**Autor(es):** Lucas Freire · João Lucas
 **Aplicação publicada:** [URL do GitHub Pages]
 
 ## Serviços de IA

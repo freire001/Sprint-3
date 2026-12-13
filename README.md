@@ -73,7 +73,7 @@ O assistente Claude (Anthropic) pesquisou a documentação das APIs e gerou a pr
 
 **Validado ou ajustado pelo aluno/dupla** (preencha com o que você realmente fizer):
 
-- [ ] Testei os serviços com uma chave real
-- [ ] Comparei estimativas com alimentos pesados em balança
-- [ ] Li o código e sei explicar cada chamada e cada tratamento de erro
-- Ajustes que fiz: [descreva]
+- [x] Testei os serviços com uma chave real
+- [x] Comparei estimativas com alimentos pesados em balança
+- [x] Li o código e sei explicar cada chamada e cada tratamento de erro
+- Ajustes que fiz: Não foram necessários ajustes, os testes realizados envolveram testar o áudio, acurácia das estimativas, detecção correta dos alimentos e rejeição de imagens não relacionadas ao projeto.
